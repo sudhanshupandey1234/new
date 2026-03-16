@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Campus Fix</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+font-family:'Poppins',sans-serif;
+}
+</style>
+
+</head>
+
+
+<body class="bg-gray-100">
+
+<!-- NAVBAR -->
+
+<nav class="flex justify-between items-center px-10 py-4 bg-white shadow">
+
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 bg-orange-500 rounded"></div>
+<h1 class="text-xl font-bold text-orange-500">Campus Fix</h1>
+</div>
+
+<button onclick="openBooking()"
+class="bg-orange-500 text-white px-6 py-2 rounded-lg hover:bg-orange-600">
+Book Now
+</button>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="relative h-[500px] flex items-center justify-center text-center text-white overflow-hidden">
+
+<img
+src="https://images.unsplash.com/photo-1581578731548-c64695cc6952"
+class="absolute top-0 left-0 w-full h-full object-cover brightness-50">
+
+<div class="relative z-10 max-w-xl">
+
+<h1 class="text-5xl font-bold mb-4">
+Smart Campus Services at Your Fingertips
+</h1>
+
+<p class="mb-6 text-lg">
+Report campus issues like electrical faults, water leaks, AC problems — all in one platform.
+</p>
+
+<button onclick="openBooking()"
+class="bg-orange-500 px-6 py-3 rounded-lg hover:scale-105 transition">
+Report Issue
+</button>
+
+</div>
+
+</section>
+
+
+<!-- SERVICES -->
+
+<section class="py-16 px-10 text-center">
+
+<h2 class="text-3xl font-bold mb-10">
+Campus Maintenance Services
+</h2>
+
+<div class="grid md:grid-cols-3 gap-8">
+
+<div class="service-card bg-white p-6 rounded-xl shadow hover:scale-105 transition">
+<h3 class="text-xl font-semibold">⚡ Electrician</h3>
+<p class="text-gray-600 mt-2">
+Lights, fans, switches in classrooms or hostels
+</p>
+</div>
+
+<div class="service-card bg-white p-6 rounded-xl shadow hover:scale-105 transition">
+<h3 class="text-xl font-semibold">🚿 Plumbing</h3>
+<p class="text-gray-600 mt-2">
+Leaks, taps, washroom issues
+</p>
+</div>
+
+<div class="service-card bg-white p-6 rounded-xl shadow hover:scale-105 transition">
+<h3 class="text-xl font-semibold">❄ AC Repair</h3>
+<p class="text-gray-600 mt-2">
+Classroom or lab AC problems
+</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- BOOKING MODAL -->
+
+<div id="bookingModal"
+class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+
+<div class="bg-white p-8 rounded-xl w-96">
+
+<h2 class="text-2xl font-bold mb-4 text-center">Report Issue</h2>
+
+<input id="name"
+placeholder="Your Name"
+class="w-full border p-2 mb-3 rounded">
+
+<input id="location"
+placeholder="Location (Hostel/Classroom)"
+class="w-full border p-2 mb-3 rounded">
+
+<select id="service"
+class="w-full border p-2 mb-4 rounded">
+
+<option>Electrician</option>
+<option>Plumber</option>
+<option>AC Repair</option>
+
+</select>
+
+<button onclick="submitBooking()"
+class="bg-orange-500 text-white w-full py-2 rounded hover:bg-orange-600">
+Submit
+</button>
+
+</div>
+
+</div>
+
+
+<!-- AI CHAT -->
+
+<div class="fixed left-5 bottom-20 w-64 bg-white shadow-xl rounded-xl">
+
+<div class="bg-orange-500 text-white p-3 rounded-t-xl">
+CampusFix AI
+</div>
+
+<div class="p-3 text-sm">
+Hello 👋 <br>
+Describe your issue and I'll suggest a service.
+</div>
+
+<input id="userInput"
+placeholder="Type problem..."
+class="w-full p-2 border-t outline-none">
+
+<p id="chatResponse" class="text-sm p-2 text-gray-700"></p>
+
+<button onclick="askAI()"
+class="bg-orange-500 text-white w-full p-2 rounded-b-xl">
+Send
+</button>
+
+</div>
+
+
+<script>
+
+
+// BOOKING MODAL
+
+function openBooking(){
+document.getElementById("bookingModal").classList.remove("hidden");
+}
+
+function submitBooking(){
+
+let name=document.getElementById("name").value;
+let location=document.getElementById("location").value;
+
+if(!name || !location){
+alert("Please fill all details");
+return;
+}
+
+alert("Issue reported successfully!");
+
+document.getElementById("bookingModal").classList.add("hidden");
+
+document.getElementById("name").value="";
+document.getElementById("location").value="";
+}
+
+
+// CHATBOT
+
+function askAI(){
+
+let input=document.getElementById("userInput");
+let output=document.getElementById("chatResponse");
+
+let msg=input.value.toLowerCase();
+
+if(!msg){
+output.innerText="Please type something";
+return;
+}
+
+if(msg.includes("hi") || msg.includes("hello") || msg.includes("hey")){
+output.innerText="Hello 👋 I am CampusFix AI. Tell me your issue like 'fan not working'.";
+return;
+}
+
+if(msg.includes("fan") || msg.includes("light")){
+output.innerText="Suggested Service: Electrician";
+highlight("Electrician");
+return;
+}
+
+if(msg.includes("water") || msg.includes("leak")){
+output.innerText="Suggested Service: Plumber";
+highlight("Plumber");
+return;
+}
+
+if(msg.includes("ac") || msg.includes("cool")){
+output.innerText="Suggested Service: AC Repair";
+highlight("AC Repair");
+return;
+}
+
+output.innerText="Please describe issue like fan, water leak, AC problem.";
+
+}
+
+
+function highlight(service){
+
+document.querySelectorAll(".service-card").forEach(card=>{
+card.classList.remove("ring","ring-orange-400");
+
+if(card.innerText.includes(service)){
+card.classList.add("ring","ring-orange-400");
+}
+
+});
+
+}
+
+</script>
+
+
+</body>
+</html>
